@@ -1,0 +1,77 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================= */
+/* STYLE GLOBAL DE L'APPLICATION             */
+/* ========================================= */
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  background-color: #f9fafb;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* ================================================== */
+/* SOLUTION DÉFINITIVE POUR LES ERREURS DE GRAPHIQUES */
+/* (Recharts, ECharts, Chart.js, etc.)                */
+/* ================================================== */
+
+/* Classe obligatoire à mettre sur TOUS les conteneurs de graphiques */
+.chart-container {
+  width: 100% !important;
+  height: 420px !important;           /* Hauteur fixe visible */
+  min-height: 380px !important;       /* Évite absolument height=0 ou -1 */
+  min-width: 300px !important;        /* Évite width=0 ou -1 */
+  position: relative;                 /* Important pour ResponsiveContainer */
+  padding: 12px;
+  box-sizing: border-box;
+  background-color: #ffffff;          /* Fond blanc propre */
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Force Recharts à prendre toute la place */
+.recharts-responsive-container {
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  top: 0;
+  left: 0;
+}
+
+/* Compatibilité avec les cards Tailwind */
+.bg-white .chart-container,
+.shadow .chart-container,
+.rounded-lg .chart-container,
+.p-4 .chart-container,
+.p-6 .chart-container {
+  height: 400px !important;
+  min-height: 380px !important;
+}
+
+/* Pour les graphiques dans des onglets cachés (très fréquent) */
+.ant-tabs-tabpane-inactive .chart-container,
+.hidden .chart-container,
+[aria-hidden="true"] .chart-container {
+  height: 420px !important;
+  min-height: 380px !important;
+}
+
+/* Classe alternative si tu veux un graphique pleine hauteur */
+.chart-full {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#3b82f6" />
+    <meta
+      name="description"
+      content="Application d'analyse des résultats CEPE et BEPC"
+    />
+    <title>Analyse CEPE/BEPC - Ministère de l'Éducation</title>
+    
+    <!-- Police Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles de base -->
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+        background-color: #f3f4f6;
+        color: #1f2937;
+        overflow-x: hidden;
+      }
+      
+      #root {
+        min-height: 100vh;
+      }
+      
+      /* Précharger les styles Tailwind */
+      .loading-screen {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+      
+      .loading-spinner {
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top: 4px solid white;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <div style="padding: 20px; text-align: center; background-color: #fee; color: #c00;">
+        <h2>JavaScript est désactivé</h2>
+        <p>Cette application nécessite JavaScript pour fonctionner.</p>
+        <p>Veuillez activer JavaScript dans les paramètres de votre navigateur.</p>
+      </div>
+    </noscript>
+    
+    <!-- Écran de chargement initial -->
+    <div id="loading" class="loading-screen">
+      <div class="loading-spinner"></div>
+    </div>
+    
+    <!-- Conteneur React -->
+    <div id="root" style="display: none;"></div>
+    
+    <!-- Script pour masquer l'écran de chargement -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Cacher l'écran de chargement quand React est prêt
+        window.addEventListener('ReactAppReady', function() {
+          document.getElementById('loading').style.display = 'none';
+          document.getElementById('root').style.display = 'block';
+        });
+        
+        // Fallback après 5 secondes
+        setTimeout(function() {
+          document.getElementById('loading').style.display = 'none';
+          document.getElementById('root').style.display = 'block';
+        }, 5000);
+      });
+    </script>
+  </body>
+</html>
